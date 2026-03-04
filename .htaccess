@@ -1,0 +1,55 @@
+# ============================================================
+#  GANASEGURO ONLINE — 463.life  (React SPA + PHP backend)
+#  Apache .htaccess
+# ============================================================
+
+# --- Charset y compresión ---
+AddDefaultCharset UTF-8
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2
+</IfModule>
+
+# --- Cache headers ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Archivos con hash en el nombre → 1 año
+  <FilesMatch "\.(js|css|woff2?|ttf|eot|avif|webp|png|jpg|jpeg|svg|gif)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # HTML e index → sin caché (siempre fresco)
+  <FilesMatch "^index\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+  # Video banner
+  <FilesMatch "\.mp4$">
+    ExpiresDefault "access plus 7 days"
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# --- SPA routing: todas las rutas desconocidas → index.html ---
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # No reescribir si el archivo/directorio existe realmente
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # No reescribir llamadas al backend PHP
+  RewriteCond %{REQUEST_URI} !^/api\.php
+
+  # Todo lo demás → React SPA
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# --- Seguridad básica ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

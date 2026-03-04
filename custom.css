@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+jdiv#jvlabelWrap {
+  display: none !important;
+}
+
+.__jivoMobileButton {
+  display: none !important;
+}
+
+/* Ocultar botón de soporte flotante (React) y todos los widgets de chat/live-support externos */
+.SupportButtons.buttonOnAir,
+.SupportButtons.buttonOnAir *,
+jdiv, #jvlabelWrap, #jivo-iframe-container,
+#tawkchat-container, .tawk-bubble-container, #tawk-bubble-container,
+[id^="tawk-"], iframe[src*="tawk.to"],
+#callbell-livechat-iframe, iframe[src*="callbell"],
+#talk-me-widget, iframe[src*="talk-me"], iframe[src*="talkme"],
+[id*="botmaker"], iframe[src*="botmaker"],
+[id*="hivara"], iframe[src*="hivara"],
+iframe[src*="livechat"], iframe[src*="site-chat"],
+#tidio-chat, iframe[src*="tidio"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Banners */
+.banners {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 25vw !important;
+}
+
+/* Video overlay: cubre el swiper por completo, sin deslizamiento */
+.banner-video-cover {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.banner-video-cover video {
+  width: 100%;
+  height: 100%;
+  /* fill = video llena el contenedor exacto sin recortes ni barras negras.
+     El video es 1600×400 (ratio 4:1) igual que el contenedor → sin distorsión. */
+  object-fit: fill;
+  display: block;
+}
+/* Bloquear swipe del swiper cuando el video está activo */
+.banners.has-video-cover .swiper,
+.banners.has-video-cover .swiper-container {
+  pointer-events: none !important;
+  touch-action: none !important;
+}
+/* Ocultar controles del carrusel */
+.banners .swiper-pagination,
+.banners .swiper-button-next,
+.banners .swiper-button-prev {
+  display: none !important;
+}
+
+/* Móvil: ratio 4:1 igual que el video (1600×400px) → sin recorte ni barras */
+@media (max-width: 991px) {
+  .banners {
+    min-height: 25vw !important;
+    height: 25vw !important;
+  }
+}
+@media (max-width: 480px) {
+  .banners {
+    min-height: 25vw !important;
+    height: 25vw !important;
+  }
+}
+
+/* Menu */
+.menu-section .menu .group:first-child .group-content .item:nth-child(2),
+.menu-section .menu .group:first-child .group-content .item:nth-child(3),
+.menu-section .menu .group:nth-child(2) .group-title,
+.menu-section .menu .group:nth-child(2) .group-content .item:nth-child(3),
+.menu-section .menu .group:nth-child(2) .group-content .item:nth-child(4),
+.menu-section .menu .group:nth-child(5) {
+  display: none !important;
+}
+
+
+.menu-section .menu .group:nth-child(2) .group-content {
+  padding: unset !important;
+}
+
+.menu-section .menu .group:nth-child(2) .group-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-section .menu .group:nth-child(2) .group-content .item:nth-child(1) {
+  order: -2;
+}
+
+.menu-section .menu .group:nth-child(2) .group-content .item:nth-child(5) {
+  order: -1;
+  margin: 0 0 20px !important;
+}
+
+.menu-section .menu .group:nth-child(2) .group-content .item:nth-child(2) {
+  margin: unset !important;
+}
+
+.filter__item > span, .providers-bar > .swiper > .swiper-wrapper > .swiper-slide > .label {
+ text-shadow:
+  1px 1px 0 #949494;
+ font-size: 15px !important;
+ color: #fff;
+ font-family: 'Poppins', sans-serif !important;
+ font-weight: bold !important;
+}
+
+.menu-alerts > .list > .item > span {
+  text-shadow:
+  1px 1px 0 #949494;
+ font-size: 15px !important;
+ color: #fff;
+ font-family: 'Poppins', sans-serif !important;
+ font-weight: bold !important;
+}
+
+.user {
+  font-family: 'Poppins', sans-serif !important;
+  background: linear-gradient(90deg, #4c00ff, #b100e8) !important;
+  font-size: 18px !important;
+  box-shadow: none !important
+}
+
+.user__login {
+  font-weight: bold !important;
+  text-transform: uppercase;
+}
+.video-wrapper{
+  z-index: 1 !important;
+}

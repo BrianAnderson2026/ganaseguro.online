@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" style="background-color:#000">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>GANASEGURO ONLINE</title>
+  <meta name="description" content="GANASEGURO ONLINE — Casino Online">
+  <meta name="theme-color" content="#000000">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.webmanifest"/>
+
+  <!-- Favicon (reemplazar con el de 463.life) -->
+  <link rel="icon" href="images/favicon.png"/>
+
+  <!-- Apple Touch Icons (PWA) -->
+  <link rel="apple-touch-icon" sizes="57x57"   href="images/pwa/apple-touch-icon/apple-touch-icon-57x57.png"/>
+  <link rel="apple-touch-icon" sizes="114x114" href="images/pwa/apple-touch-icon/apple-touch-icon-114x114.png"/>
+  <link rel="apple-touch-icon" sizes="72x72"   href="images/pwa/apple-touch-icon/apple-touch-icon-72x72.png"/>
+  <link rel="apple-touch-icon" sizes="144x144" href="images/pwa/apple-touch-icon/apple-touch-icon-144x144.png"/>
+  <link rel="apple-touch-icon" sizes="60x60"   href="images/pwa/apple-touch-icon/apple-touch-icon-60x60.png"/>
+  <link rel="apple-touch-icon" sizes="120x120" href="images/pwa/apple-touch-icon/apple-touch-icon-120x120.png"/>
+  <link rel="apple-touch-icon" sizes="76x76"   href="images/pwa/apple-touch-icon/apple-touch-icon-76x76.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="images/pwa/apple-touch-icon/apple-touch-icon-152x152.png"/>
+
+  <!--
+    =========================================================
+    TEMA VISUAL DE KINGCASH7.NET
+    Define todas las variables CSS del diseño (colores, fondos,
+    gradientes, etc.)  — NO modificar para mantener el look.
+    =========================================================
+  -->
+  <!--
+    API REDIRECT PATCH
+    El bundle construye la URL secundaria como http://api.127.0.0.1:3000 (local)
+    o https://api.463.life (producción). Este script intercepta XHR/fetch en
+    localhost y redirige esas llamadas a /api.php?type=query (mismo origen).
+    En producción (463.life) se usa api.463.life directamente — sin cambios.
+  -->
+  <script>
+  (function(){
+    if (!/localhost|127\.0\.0\.1/i.test(window.location.hostname)) return;
+    // Patch XMLHttpRequest (usado por axios dentro del bundle)
+    var _open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(method, url) {
+      var u = String(url);
+      if (u.indexOf('act=command') !== -1 || u.indexOf('://api.') !== -1) {
+        arguments[1] = '/api.php?type=query';
+      }
+      return _open.apply(this, arguments);
+    };
+    // Patch fetch (por si se usa directamente)
+    var _fetch = window.fetch;
+    window.fetch = function(url, opts) {
+      var u = String(url);
+      if (u.indexOf('act=command') !== -1 || u.indexOf('://api.') !== -1) {
+        url = '/api.php?type=query';
+      }
+      return _fetch.call(this, url, opts);
+    };
+  })();
+  </script>
+
+  <script async src="theme.js" type="text/javascript"></script>
+
+  <!--
+    CSS personalizado de kingcash7.net
+    (overrides de fuentes, banners, menú, botones de usuario)
+  -->
+  <link href="custom.css" rel="stylesheet">
+
+  <!-- Fuente Montserrat (lobby) -->
+  <link href="resources/sitepics/lobby/fonts/montserrat/montserrat.css" rel="stylesheet">
+
+  <!--
+    Bundle React principal (parcheado para 463.life)
+    Contiene toda la lógica de la app + llamadas al backend
+    API: POST /api.php?type=query  (mismo origen → 463.life)
+  -->
+  <script defer="defer" src="static/js/main.js"></script>
+
+  <!-- CSS compilado del diseño (componentes React) -->
+  <link href="static/css/main.fd020b23.css" rel="stylesheet">
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <!--
+    En localhost sin backend: ocultar preloader tras 8s solo si la app ya mostró contenido
+    (así no se ve pantalla negra)
+  -->
+  <script>
+  (function(){
+    var isLocal = /localhost|127\.0\.0\.1/i.test(window.location.hostname);
+    if (!isLocal) return;
+    function hidePreloaderIfReady() {
+      var preloader = document.querySelector('.preloader');
+      var hasContent = document.querySelector('.banners') || document.querySelector('.menu-section');
+      if (preloader && hasContent) preloader.style.display = 'none';
+    }
+    setTimeout(hidePreloaderIfReady, 2000);
+    setTimeout(hidePreloaderIfReady, 5000);
+    setTimeout(hidePreloaderIfReady, 8000);
+    // Forzar ocultar a los 12s aunque la API no haya respondido
+    setTimeout(function(){
+      var preloader = document.querySelector('.preloader');
+      if (preloader) preloader.style.display = 'none';
+    }, 12000);
+  })();
+  </script>
+
+  <!-- Cambios visuales: ARS → UYU  |  463.LIFE / 463.life → GANASEGURO ONLINE -->
+  <script>
+  (function(){
+    /* Lista de reemplazos de texto — NO afecta URLs ni atributos técnicos.
+       Orden importa: los compuestos van primero para no romper "463.life". */
+    var REPLACEMENTS = [
+      /* moneda: ARS se mantiene sin cambio */
+      { from: '463.LIFE',         to: 'GANASEGURO ONLINE' },
+      { from: '463.life',         to: 'GANASEGURO ONLINE' },
+      { from: '463 LIFE',         to: 'GANASEGURO ONLINE' },
+      { from: 'GANASEGURO ONLINE.life', to: 'GANASEGURO ONLINE' }, /* guard */
+      { from: '463',              to: 'GANASEGURO' },
+    ];
+
+    /* Atributos visibles al usuario (NO href/src para no romper APIs) */
+    var VISIBLE_ATTRS = ['placeholder', 'title', 'aria-label'];
+
+    function applyReplacements(str) {
+      REPLACEMENTS.forEach(function(r){
+        if (str.indexOf(r.from) !== -1) str = str.split(r.from).join(r.to);
+      });
+      return str;
+    }
+
+    function replaceInNode(node) {
+      if (node.nodeType === 3) {
+        var v = applyReplacements(node.nodeValue);
+        if (v !== node.nodeValue) node.nodeValue = v;
+      } else if (node.nodeType === 1) {
+        /* Saltar scripts, iframes y elementos técnicos */
+        var tag = node.tagName && node.tagName.toUpperCase();
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'IFRAME') return;
+        VISIBLE_ATTRS.forEach(function(attr){
+          if (node.hasAttribute && node.hasAttribute(attr)) {
+            var v = applyReplacements(node.getAttribute(attr));
+            node.setAttribute(attr, v);
+          }
+        });
+        for (var i = 0; i < node.childNodes.length; i++)
+          replaceInNode(node.childNodes[i]);
+      }
+    }
+
+    function scanAll() { if (document.body) replaceInNode(document.body); }
+
+    if (document.readyState === 'loading')
+      document.addEventListener('DOMContentLoaded', scanAll);
+    else
+      scanAll();
+
+    var obs = new MutationObserver(function(mutations){
+      mutations.forEach(function(m){
+        m.addedNodes.forEach(function(n){ replaceInNode(n); });
+        if (m.type === 'characterData') {
+          var v = applyReplacements(m.target.nodeValue);
+          if (v !== m.target.nodeValue) m.target.nodeValue = v;
+        }
+      });
+    });
+    obs.observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true
+    });
+  })();
+  </script>
+
+  <script>
+  /* ─── Video Banner Injection ────────────────────────────────────────────
+     Inyecta Banner1.mp4 como overlay sobre el carrusel (.banners).
+     Usa un MutationObserver persistente para re-inyectar tras login/logout
+     (React destruye y recrea el árbol de componentes al cambiar de sesión).
+  ─────────────────────────────────────────────────────────────────────── */
+  (function(){
+    function injectVideoBanner() {
+      try {
+        var banners = document.querySelector('.banners');
+        if (!banners) return false;
+        if (banners.querySelector('.banner-video-cover')) return true; /* ya inyectado */
+
+        /* Marcar contenedor para bloquear swipe vía CSS */
+        banners.classList.add('has-video-cover');
+
+        /* Desactivar swiper vía JS si está disponible */
+        var swiperEl = banners.querySelector('.swiper, .swiper-container');
+        if (swiperEl && swiperEl.swiper) {
+          swiperEl.swiper.allowTouchMove = false;
+          swiperEl.swiper.autoplay && swiperEl.swiper.autoplay.stop();
+        }
+
+        var cover = document.createElement('div');
+        cover.className = 'banner-video-cover';
+
+        var video = document.createElement('video');
+        video.setAttribute('autoplay', '');
+        video.setAttribute('muted', '');
+        video.setAttribute('loop', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('preload', 'auto');
+
+        var source = document.createElement('source');
+        source.src = 'Banner1.mp4';
+        source.type = 'video/mp4';
+        video.appendChild(source);
+        video.addEventListener('ended', function(){ video.currentTime = 0; video.play(); });
+
+        cover.appendChild(video);
+        banners.appendChild(cover);
+        video.play().catch(function(){});
+        return true;
+      } catch(e) { return false; }
+    }
+
+    /* Observador persistente: detecta cuando React AÑADE .banners al DOM.
+       Solo actúa cuando se añaden nodos (no en cada mutación React),
+       evitando re-inyecciones que causan flash negro en desktop. */
+    function watchForBanners() {
+      var root = document.getElementById('root') || document.body;
+      var obs = new MutationObserver(function(mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            /* ¿El nodo añadido ES .banners o lo CONTIENE? */
+            if ((node.classList && node.classList.contains('banners')) ||
+                (node.querySelector && node.querySelector('.banners'))) {
+              /* Pequeño delay: dejar a React terminar el render */
+              setTimeout(injectVideoBanner, 80);
+              return;
+            }
+          }
+        }
+      });
+      obs.observe(root, { childList: true, subtree: true });
+    }
+
+    function init() {
+      /* Intento inmediato + intervalo para la carga inicial */
+      if (!injectVideoBanner()) {
+        var attempts = 0;
+        var t = setInterval(function(){
+          if (injectVideoBanner() || attempts++ > 60) clearInterval(t);
+        }, 500);
+      }
+      /* Observador permanente para re-renders post-login */
+      watchForBanners();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 800); });
+    } else {
+      setTimeout(init, 800);
+    }
+  })();
+  </script>
+</body>
+</html>
